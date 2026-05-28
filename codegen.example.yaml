@@ -1,0 +1,13 @@
+schemasRoot: schemas/api/
+jobs:
+  - name: auth-kotlin-models
+    input:
+      kind: jsonSchema
+      files:
+        - json-schemas/auth/v1/*.schema.json
+    generator:
+      kind: modelina
+      language: kotlin
+      outDir: generated-sources/src/main/kotlin
+      options:
+        packageName: com.app.rest.auth.v1.dto
