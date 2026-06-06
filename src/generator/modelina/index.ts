@@ -7,6 +7,7 @@ import {
 } from "@asyncapi/modelina";
 import $RefParser from "@apidevtools/json-schema-ref-parser";
 import { KOTLIN_CONSTRAINTS_PRESET } from "./presets/ConstraintsPreset";
+import { KOTLIN_JACKSON_PRESET } from "./presets/JacksonPreset";
 import { InputConfig, ModelinaGenerator } from "../../config";
 import { CodeGenerator } from "../types";
 import { expandGlobPaths } from "../../utils/fsutils";
@@ -43,6 +44,12 @@ export class ModelinaCodeGenerator implements CodeGenerator {
                     preset: KOTLIN_CONSTRAINTS_PRESET,
                     options: {
                         useJakarta: true
+                    }
+                },
+                {
+                    preset: KOTLIN_JACKSON_PRESET,
+                    options: {
+                        jacksonVersion: "V3"
                     }
                 }
             ]
