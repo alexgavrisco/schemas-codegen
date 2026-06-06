@@ -3,13 +3,13 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import {
     KotlinFileGenerator,
-    KOTLIN_CONSTRAINTS_PRESET,
     KotlinRenderCompleteModelOptions
 } from "@asyncapi/modelina";
 import $RefParser from "@apidevtools/json-schema-ref-parser";
-import { InputConfig, ModelinaGenerator } from "../config";
-import { CodeGenerator } from "./types";
-import { expandGlobPaths } from "../utils/fsutils";
+import { KOTLIN_CONSTRAINTS_PRESET } from "./presets/ConstraintsPreset";
+import { InputConfig, ModelinaGenerator } from "../../config";
+import { CodeGenerator } from "../types";
+import { expandGlobPaths } from "../../utils/fsutils";
 
 function resolveOutPath(
     baseDir: string,
@@ -42,10 +42,10 @@ export class ModelinaCodeGenerator implements CodeGenerator {
                 {
                     preset: KOTLIN_CONSTRAINTS_PRESET,
                     options: {
-                        useJakarta: true,
+                        useJakarta: true
                     }
                 }
-            ],
+            ]
         });
         const outPath = resolveOutPath(process.cwd(), output.outDir, output);
 
